@@ -12,7 +12,12 @@ args = type('', (), {})()
 args.batch_size = 12
 args.image_size = 64      
 args.dataset_path = r"./data"
-args.device = "mps" if torch.backends.mps.is_available() else "cpu" 
+if torch.cuda.is_available():
+    args.device = "cuda"
+elif torch.backends.mps.is_available():
+    args.device = "mps"
+else:
+    args.device = "cpu"
 args.lr = 3e-4            
 args.epochs = 1           
 
